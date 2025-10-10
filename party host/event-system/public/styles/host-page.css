@@ -1,0 +1,6 @@
+/* Host dashboard theme (purple cartoon) */
+:root{--host-primary:#7c4dff;--host-accent:#a678ff;--host-bg:#fff7ff}
+.host-header{background:linear-gradient(90deg,var(--host-primary),var(--host-accent));color:#fff}
+.host-title{font-family:'Comic Sans MS', 'Segoe UI', sans-serif}
+.host-main{background:var(--host-bg)}
+.btn.host{background:var(--host-primary);color:#fff}

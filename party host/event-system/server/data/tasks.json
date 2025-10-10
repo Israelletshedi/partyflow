@@ -1,0 +1,5 @@
+[
+  { "id": 1, "staff_id": 2, "event_id": 1, "description": "Greet arrivals", "status": "pending" },
+  { "id": 2, "staff_id": 2, "event_id": 1, "description": "Check IDs", "status": "pending" },
+  { "id": 3, "staff_id": 2, "event_id": 1, "description": "Setup drinks", "status": "pending" }
+]

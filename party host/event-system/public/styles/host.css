@@ -1,0 +1,11 @@
+.host-header{background:linear-gradient(90deg,#7c4dff,#a678ff);color:#fff;padding:18px}
+.host-header .host-title{margin:0;font-size:20px}
+.host-main{padding:20px}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+
+#guestList{list-style:none;padding:0}
+#guestList li{padding:8px 10px;border-radius:8px;background:rgba(124,77,255,0.08);margin-bottom:8px}
+
+.create-event-form{display:flex;flex-direction:column;gap:8px;max-width:480px}
+.create-event-form input,.create-event-form textarea{padding:8px;border:1px solid #ddd;border-radius:6px}
+.create-event-form button.btn{align-self:flex-start}

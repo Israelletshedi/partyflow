@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Event System — Login</title>
+        <link rel="stylesheet" href="styles/global.css">
+        <link rel="stylesheet" href="styles/login.css">
+    <!-- No inline styles here; styles are in global.css -->
+</head>
+
+<body class="login-page">
+    <div class="card">
+        <h1 class="card-title">Welcome</h1>
+        <p class="card-subtitle">Choose your role to continue</p>
+
+        <form id="loginForm" class="login-form" aria-label="Login form">
+            <label for="username">Username</label>
+            <input id="username" name="username" placeholder="username" value="host1" />
+
+            <label for="password">Password</label>
+            <input id="password" name="password" placeholder="password" type="password" value="password" />
+
+            <div>
+                <button class="btn host" type="submit">Sign in</button>
+            </div>
+        </form>
+
+        <p class="card-note">This is a demo scaffold. Role selection only navigates to static pages.</p>
+    </div>
+
+    <script>
+        // navigateTo handles both file:// testing and normal server URLs
+        function navigateTo(path){
+            if(location.protocol === 'file:'){
+                // Remove everything after the /public folder to get project root
+                const base = location.pathname.replace(/(\/|\\)public(\/|\\).*$/,'');
+                const prefix = base.startsWith('/') ? base.slice(1) : base; // strip leading slash on Windows
+                const full = 'file:///' + prefix + (path.startsWith('/') ? path : ('/' + path));
+                location.href = full.replace(/\\/g, '/');
+            } else {
+                location.href = path;
+            }
+        }
+
+        const form = document.getElementById('loginForm');
+        form.addEventListener('submit', async (e)=>{
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            try{
+                console.debug('Logging in', username);
+                const res = await fetch('/api/auth/login', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({username,password})});
+                console.debug('Response status', res.status);
+                if(!res.ok){ const t = await res.text(); console.debug('Login failed body', t); throw new Error('Invalid'); }
+                const body = await res.json();
+                localStorage.setItem('token', body.token);
+                localStorage.setItem('user', JSON.stringify(body.user));
+            navigateTo(body.user.role === 'host' ? 'host/host-dashboard.html' : 'staff/staff-panel.html');
+            }catch(err){
+                // Backend not available or login failed — perform client-side fallback for dev/testing
+                console.debug('Backend login failed, falling back to client-side check', err);
+                const devUsers = { host1: 'host', staff1: 'staff' };
+                if(password === 'password' && devUsers[username]){
+                    const user = { username, role: devUsers[username], id: devUsers[username]==='host'?1:2 };
+                    localStorage.setItem('user', JSON.stringify(user));
+                    localStorage.setItem('token', 'local-dev-token');
+                    navigateTo(user.role === 'host' ? 'host/host-dashboard.html' : 'staff/staff-panel.html');
+                    return;
+                }
+                alert('Login failed');
+            }
+        });
+    </script>
+</body>
+
+</html>

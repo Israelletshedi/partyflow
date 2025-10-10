@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Host Dashboard</title>
+  <link rel="stylesheet" href="../styles/host.css">
+  <link rel="stylesheet" href="../styles/host-page.css">
+</head>
+<body>
+  <script>
+    function navigateTo(path){ if(location.protocol === 'file:'){ const base = location.pathname.replace(/\/public[\/\\]?.*$/,''); const prefix = base.startsWith('/')? base.slice(1) : base; const full = 'file:///' + prefix + (path.startsWith('/')? path : ('/' + path)); location.href = full.replace(/\\/g, '/'); } else { location.href = path; } }
+    const user = localStorage.getItem('user');
+    if(!user) navigateTo('login.html');
+  </script>
+  <header class="host-header">
+    <h1 class="host-title">Host Dashboard</h1>
+  </header>
+  <main class="host-main">
+    <p>Welcome, Host — manage your event here.</p>
+    <section id="guests">
+      <h2>Guest List</h2>
+      <ul id="guestList"></ul>
+    </section>
+  </main>
+  <script src="../scripts/host.js"></script>
+</body>
+</html>

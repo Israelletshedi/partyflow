@@ -1,0 +1,6 @@
+.staff-header{background:#2b8cbe;color:#fff;padding:18px}
+.staff-header .staff-title{margin:0;font-size:20px}
+.staff-main{padding:20px}
+
+#taskList{list-style:none;padding:0}
+#taskList li{padding:8px 10px;border-radius:6px;background:rgba(43,140,190,0.08);margin-bottom:8px}

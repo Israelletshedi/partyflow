@@ -1,0 +1,20 @@
+:root{--bg:#f4f6f8;--text:#12202b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+a{color:inherit}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+
+/* moved from login.html to avoid inline styles */
+body.login-page{display:flex;align-items:center;justify-content:center;height:100vh;background:#f4f6f8}
+.card{background:#fff;padding:28px;border-radius:10px;box-shadow:0 6px 18px rgba(20,30,50,.08);width:380px;text-align:center}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:0;cursor:pointer;margin:8px 6px}
+.host{background:#7c4dff;color:#fff}
+.staff{background:#2b8cbe;color:#fff}
+.card small{color:#999;font-size:13px}
+
+.card-title{margin:0 0 12px}
+.card-subtitle{color:#666;margin:0 0 18px}
+.login-form{display:flex;flex-direction:column;gap:8px;align-items:center}
+.login-form label{align-self:flex-start;font-size:13px;color:#444}
+.login-form input{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px}
+.card-note{font-size:13px;color:#999;margin-top:18px}

@@ -1,0 +1,5 @@
+/* Create event page tweaks */
+.create-event-form label{font-weight:600;color:#333}
+.create-event-form input, .create-event-form textarea{background:#fff}
+.btn.host{background:var(--host-primary)}
+@media(max-width:600px){.create-event-form{max-width:100%}}

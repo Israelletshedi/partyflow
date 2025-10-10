@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Staff Panel</title>
+  <link rel="stylesheet" href="../styles/staff.css">
+  <link rel="stylesheet" href="../styles/staff-page.css">
+</head>
+<body>
+  <script>
+    function navigateTo(path){ if(location.protocol === 'file:'){ const base = location.pathname.replace(/\/public[\/\\]?.*$/,''); const prefix = base.startsWith('/')? base.slice(1) : base; const full = 'file:///' + prefix + (path.startsWith('/')? path : ('/' + path)); location.href = full.replace(/\\/g, '/'); } else { location.href = path; } }
+    const user = localStorage.getItem('user');
+    if(!user) navigateTo('/login.html');
+  </script>
+  <header class="staff-header">
+    <h1 class="staff-title">Staff Panel</h1>
+  </header>
+  <main class="staff-main">
+    <p>Welcome, Staff — assist guests and manage tasks.</p>
+    <section id="tasks">
+      <h2>Tasks</h2>
+      <ul id="taskList"></ul>
+    </section>
+  </main>
+  <script src="../scripts/staff.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/* Staff dashboard theme (clean blue) */
+:root{--staff-primary:#007acc;--staff-bg:#f3fbff}
+.staff-header{background:var(--staff-primary);color:#fff}
+.staff-main{background:var(--staff-bg)}
+.btn.staff{background:var(--staff-primary);color:#fff}

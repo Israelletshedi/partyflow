@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "username": "host1",
+    "password_hash": "$2a$10$z1Q2YQm0E2e5Lh2y3h7G1O5aM7pFq8mR1sQqV7hYJQ4kLz6P6Y8yK", 
+    "role": "host",
+    "created_at": "2025-10-10T00:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "username": "staff1",
+    "password_hash": "$2a$10$u9N3Pp9tQw1R2s3t4u5V6e7aB8cD9eF0gH1iJ2kL3mN4oP5qR6sT7", 
+    "role": "staff",
+    "created_at": "2025-10-10T00:00:00.000Z"
+  }
+]

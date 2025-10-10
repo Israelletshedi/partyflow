@@ -1,0 +1,9 @@
+/* Page-specific styles for login.html */
+:root{--page-bg:#f4f6f8;--accent:#7c4dff;--accent-2:#6a0dad}
+body.login-page{background:var(--page-bg)}
+.card{border:1px solid rgba(0,0,0,0.04)}
+.btn.host{background:var(--accent)}
+.btn.host:hover{filter:brightness(.95)}
+.card-title{color:var(--accent-2)}
+.card-subtitle{color:#556}
+.card-note{color:#888}
